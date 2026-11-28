@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasySplit - Hostel Expense Splitter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1 class="logo">EasySplit</h1>
+    <nav>
+      <a href="#members">Members</a>
+      <a href="#add-expense">Add Expense</a>
+      <a href="#expenses">Expenses</a>
+      <a href="#balances">Balances</a>
+      <a href="#settle">Settle Up</a>
+      <a href="#payments">Payments</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Share costs with your roommates</h2>
+      <p>Add the expenses, see who owes what, and settle up easily.</p>
+      <button id="demo-btn">Load demo data</button>
+      <button id="reset-btn" class="grey">Reset all</button>
+    </section>
+
+    <div class="two-cols">
+      <!-- Module 1: Members -->
+      <section id="members" class="box">
+        <h2>1. Members</h2>
+        <form id="member-form">
+          <label for="member-name">Name</label>
+          <input type="text" id="member-name" placeholder="e.g. Aarav" required>
+          <button type="submit">Add Member</button>
+          <p class="error" id="member-msg"></p>
+        </form>
+        <ul id="member-list"></ul>
+      </section>
+
+      <!-- Module 2: Add Expense -->
+      <section id="add-expense" class="box">
+        <h2>2. Add Expense</h2>
+        <form id="expense-form">
+          <label for="desc">Description</label>
+          <input type="text" id="desc" placeholder="e.g. Groceries" required>
+
+          <label for="amount">Amount (Rs.)</label>
+          <input type="number" id="amount" min="1" step="0.01" placeholder="0.00" required>
+
+          <label for="payer">Paid by</label>
+          <select id="payer"></select>
+
+          <p class="label">Split among</p>
+          <div id="split-list"></div>
+
+          <button type="submit">Add Expense</button>
+          <p class="error" id="expense-msg"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- Module 3: Expenses -->
+    <section id="expenses" class="box">
+      <h2>3. Expenses</h2>
+      <p id="no-expenses">No expenses added yet.</p>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><th>Description</th><th>Paid by</th><th>Amount</th><th>Split among</th><th>Action</th></tr>
+          </thead>
+          <tbody id="expense-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Module 4: Balances -->
+    <section id="balances" class="box">
+      <h2>4. Balances</h2>
+      <p>Balance = Paid - Share. Green means the person gets money back, red means the person has to pay. Repayments you record are already counted.</p>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><th>Member</th><th>Paid</th><th>Share</th><th>Balance</th></tr>
+          </thead>
+          <tbody id="balance-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Module 5: Settle Up -->
+    <section id="settle" class="box">
+      <h2>5. Settle Up - Still Due</h2>
+      <ul id="settle-list"></ul>
+    </section>
+
+    <!-- Module 6: Record Payment -->
+    <section id="payments" class="box">
+      <h2>6. Record a Payment</h2>
+      <p>When someone pays back, record it here. The balance and the due amount update automatically.</p>
+      <form id="payment-form">
+        <label for="pay-from">Who paid</label>
+        <select id="pay-from"></select>
+
+        <label for="pay-to">Paid to</label>
+        <select id="pay-to"></select>
+
+        <label for="pay-amount">Amount (Rs.)</label>
+        <input type="number" id="pay-amount" min="1" step="0.01" placeholder="0.00" required>
+
+        <button type="submit">Record Payment</button>
+        <p class="error" id="payment-msg"></p>
+      </form>
+
+      <h3>Payment history</h3>
+      <p id="no-payments">No payments recorded yet.</p>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Paid by</th><th>Paid to</th><th>Amount</th><th>Action</th></tr>
+          </thead>
+          <tbody id="payment-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mini Project - Web Development (2026FSWD100)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

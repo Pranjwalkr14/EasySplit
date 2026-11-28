@@ -1,0 +1,227 @@
+/* EasySplit - style.css */
+
+/* ----- Basic styles ----- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f2f4f8;
+  color: #222222;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* ----- Header and navigation ----- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background-color: #3949ab;
+  color: white;
+}
+
+.logo {
+  margin: 0;
+  font-size: 24px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Hero ----- */
+.hero {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+/* ----- Boxes and layout ----- */
+.two-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.two-cols .box {
+  flex: 1;
+  min-width: 300px;
+}
+
+.box {
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+/* ----- Forms ----- */
+label, .label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid #aaaaaa;
+  border-radius: 4px;
+}
+
+#split-list label {
+  display: inline-block;
+  margin-right: 12px;
+  font-weight: normal;
+}
+
+#split-list input {
+  width: auto;
+}
+
+.error {
+  color: red;
+  min-height: 20px;
+}
+
+/* ----- Buttons ----- */
+button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  font-size: 16px;
+  color: white;
+  background-color: #3949ab;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #283593;
+}
+
+button.grey {
+  background-color: #777777;
+}
+
+button:disabled {
+  background-color: #bbbbbb;
+  cursor: not-allowed;
+}
+
+/* ----- Member list ----- */
+#member-list {
+  padding: 0;
+  list-style: none;
+}
+
+#member-list li {
+  display: inline-block;
+  background-color: #e8eaf6;
+  padding: 4px 4px 4px 12px;
+  margin: 4px;
+  border-radius: 20px;
+}
+
+#member-list button {
+  margin: 0;
+  padding: 2px 8px;
+  background-color: #e8eaf6;
+  color: #333333;
+}
+
+/* ----- Tables ----- */
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #dddddd;
+}
+
+th {
+  background-color: #e8eaf6;
+}
+
+td button {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 14px;
+  background-color: #c62828;
+}
+
+.green {
+  color: green;
+  font-weight: bold;
+}
+
+.red {
+  color: red;
+  font-weight: bold;
+}
+
+h3 {
+  margin-top: 25px;
+}
+
+#settle-list {
+  padding-left: 20px;
+}
+
+#settle-list li {
+  margin-bottom: 10px;
+}
+
+#settle-list button {
+  margin: 0 0 0 10px;
+  padding: 4px 10px;
+  font-size: 14px;
+  background-color: #2e7d32;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #555555;
+}
+
+/* ----- Responsive (mobile) ----- */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 8px 6px 0 6px;
+  }
+
+  th, td {
+    font-size: 14px;
+    padding: 5px;
+  }
+}
